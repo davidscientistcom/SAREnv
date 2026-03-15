@@ -30,6 +30,8 @@ cd SAREnv
 ./sarenv_custom/setup_repo.sh
 ```
 
+> ❗ Si ejecutas el script desde fuera de la carpeta del repo (por ejemplo `../SAREnv`), fallará. Asegúrate de estar en la raíz del proyecto (`cd SAREnv`) antes de correrlo.
+
 3. (Opcional) Crear + subir una rama de trabajo:
 
 ```bash

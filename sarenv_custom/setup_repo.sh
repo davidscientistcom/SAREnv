@@ -40,11 +40,16 @@ HELP
   esac
 done
 
-# Asegúrate de estar en un repo git
-if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  echo "ERROR: Este script debe ejecutarse dentro de un repositorio git." >&2
+# Determinar la raíz del repositorio (puede ejecutarse desde cualquier carpeta).
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
+REPO_ROOT="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || true)"
+
+if [[ -z "$REPO_ROOT" ]]; then
+  echo "ERROR: No se encontró un repositorio git. Ejecuta este script desde dentro de un repositorio." >&2
   exit 1
 fi
+
+cd "$REPO_ROOT"
 
 # Configurar remotos
 if git remote get-url origin >/dev/null 2>&1; then

@@ -129,4 +129,8 @@ venv.bak/
 # mypy
 .mypy_cache/
 .dmypy.json
+
+# Generated / downloaded artifacts (datasets, results)
+sarenv_dataset/
+results/
 dmypy.json

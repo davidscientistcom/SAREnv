@@ -13,6 +13,39 @@ Este documento explica cómo mantener el repositorio sincronizado con el **upstr
 
 ---
 
+## 🧭 ¿Qué deben hacer tus compañeros cuando clonen este repo?
+
+Esto es lo que deben hacer para no “liarse” con los datos grandes y para poder trabajar con el mismo flujo:
+
+1. Clonar tu fork (o este repositorio directamente):
+
+```bash
+git clone https://github.com/davidscientistcom/SAREnv.git
+cd SAREnv
+```
+
+2. Ejecutar el script de setup (prepara remotos, sparse checkout y evita descargas de LFS):
+
+```bash
+./sarenv_custom/setup_repo.sh
+```
+
+3. (Opcional) Crear + subir una rama de trabajo:
+
+```bash
+./sarenv_custom/setup_repo.sh --branch mi-personalizacion
+```
+
+4. Generar los datos locales (no se suben ni se descargan):
+
+```bash
+./sarenv_custom/download_datasets.sh
+```
+
+> ✅ Con esto el repositorio queda listo para trabajar sin tener que descargar GB de datos desde Git LFS.
+
+---
+
 ## 📌 Estructura actual (cómo queda)
 
 - `sarenv_dataset/` → *datos grandes*, ahora ignorados por git.
@@ -115,9 +148,37 @@ git push -u origin mi-personalizacion
 
 ## 🧩 Trabajo con datasets locales (no versionados)
 
-Si necesitas regenerar o descargar datos, hazlo en `sarenv_dataset/` o `results/`.
+### ¿Por qué no tenemos los datos en git?
 
-Estos directorios están en `.gitignore` y no se subirán.
+- Los datasets son muy grandes y no deben subirse a GitHub.
+- El repositorio original usa Git LFS y su cuenta ya excedió el presupuesto, por lo que no se pueden descargar automáticamente.
+- Por eso decidimos que los datos se generen/localicen **localmente** y no formen parte del historial.
+
+### ¿Qué hace el repositorio para proteger tus datos locales?
+
+1. Se agregó a `.gitignore`:
+
+```gitignore
+sarenv_dataset/
+results/
+```
+
+2. Se usa **sparse checkout** para que Git no intente escribir en `sarenv_dataset/` y `results/` cuando haces checkout de ramas (evita sobrescribir datos locales).
+3. Se usa `GIT_LFS_SKIP_SMUDGE=1` para que Git LFS no intente descargar los archivos grandes durante el checkout.
+
+### Cómo generar/actualizar los datasets (automatizado)
+
+Ejecuta el script de generación de datos (esto usa `data/export_all_data.py`):
+
+```bash
+./sarenv_custom/download_datasets.sh
+```
+
+Esto:
+- instala dependencias desde `requirements.txt` (si no están instaladas)
+- genera los datos en `sarenv_dataset/`
+
+> 💡 Si quieres generar solo una parte, puedes editar `data/export_all_data.py` para elegir los puntos que te interesen.
 
 ---
 

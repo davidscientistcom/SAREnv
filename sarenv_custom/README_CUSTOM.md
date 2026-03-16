@@ -5,9 +5,9 @@ Este repo es una copia mía del upstream `namurproject/SAREnv`, con dos cosas cl
 - **NO** versiono datasets pesados ni outputs generados.
 - **Sí** mantengo documentación y scripts propios en `sarenv_custom/`.
 
----
 
-## ✅ Qué se ha hecho (ya está listo)
+
+## Qué se ha hecho (ya está listo)
 
 ### 1) Evitar que Git toque los datos grandes
 - `sarenv_dataset/` y `results/` están en `.gitignore`.
@@ -23,9 +23,9 @@ Este repo es una copia mía del upstream `namurproject/SAREnv`, con dos cosas cl
 - `upstream` apunta a `https://github.com/namurproject/SAREnv.git`.
 - `origin` apunta a mi fork: `https://github.com/davidscientistcom/SAREnv.git`.
 
----
 
-## 🧠 Qué tienen que hacer desde ahora (pasos claros)
+
+##  Pasos Claros
 
 ### 1) Clonar y preparar el repositorio (una sola vez)
 
@@ -35,13 +35,13 @@ cd SAREnv
 ./sarenv_custom/setup_repo.sh
 ```
 
-✅ Esto hace:
+ Esto hace:
 - agrega `upstream` (repositorio original)
 - deja `origin` apuntando a mi fork
 - activa **sparse checkout** para que git no toque `sarenv_dataset/` ni `results/`
 - evita que Git LFS intente descargar archivos grandes
 
----
+
 
 ### 2) Crear tu rama de trabajo (recomendado)
 
@@ -56,11 +56,11 @@ git fetch upstream
 git checkout -b mi-personalizacion upstream/main
 ```
 
-✅ En cualquiera de los dos casos:
+ En cualquiera de los dos casos:
 - trabajas en una rama distinta de `main`
 - `main` queda libre para sincronizar con upstream
 
----
+
 
 ### 3) Sincronizar `main` con upstream (siempre antes de empezar)
 
@@ -70,9 +70,9 @@ git fetch upstream
 git reset --hard upstream/main
 ```
 
-> ⚠️ Esto borra cambios locales no comprometidos en `main`.
+> CUIDADO: Esto borra cambios locales no comprometidos en `main`.
 
----
+
 
 ### 4) Subir tus cambios (push) al fork
 
@@ -80,7 +80,7 @@ git reset --hard upstream/main
 git push -u origin mi-personalizacion
 ```
 
----
+
 
 ## 📦 Generar / actualizar datasets locales (no van a Git)
 
@@ -88,14 +88,14 @@ git push -u origin mi-personalizacion
 ./sarenv_custom/download_datasets.sh
 ```
 
-✅ Esto:
+Esto:
 - instala deps de `requirements.txt` si falta algo
 - ejecuta `data/export_all_data.py`
 - guarda datos en `sarenv_dataset/` (local)
 
----
 
-## 🧪 Si quieres resetear todo y volver al upstream limpio
+
+## Si quieres resetear todo y volver al upstream limpio
 
 ```bash
 git checkout main
@@ -105,9 +105,9 @@ git reset --hard upstream/main
 
 Luego vuelve a crear tu rama de trabajo (paso 2).
 
----
 
-## 📝 Nota final (para evitar dolores de cabeza)
+
+## Nota final 
 
 - **No comites ni intentes subir `sarenv_dataset/` o `results/`**.
 - Si ves cambios en `main`, respeta el paso de sincronizar con upstream y vuelve a crear tu rama.
@@ -123,14 +123,11 @@ Y mira las diferencias con:
 git diff --name-status upstream/main
 ```
 
----
 
-## 🧠 Buenas prácticas
+
+## Buenas prácticas
 
 - Mantén `main` limpio, solo con cambios aprobados upstream.
 - Trabaja en ramas propias para tus experimentos.
 - Mantén tu documentación propia dentro de `sarenv_custom/`.
 
----
-
-¡Listo! Ahora tienes el repositorio listo para trabajar sin subir datos pesados y con un lugar claro para tus archivos privados.
